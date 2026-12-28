@@ -48,7 +48,24 @@
   margin-top: 0.75rem;
 }
 
+/* Botón que envuelve cada captura para poder abrirla en grande */
+.miniatura {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  cursor: zoom-in;
+}
+
+.miniatura:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
 .img {
+  display: block;
+  box-sizing: border-box;
   width: 100%;
   aspect-ratio: 16 / 11;
   object-fit: cover;
@@ -62,7 +79,72 @@
   transform: scale(1.03);
 }
 
+/* Visor de la captura ampliada */
+.visor {
+  max-width: 96vw;
+  max-height: 94dvh;
+  padding: 0;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  background: var(--fondo);
+  overflow: hidden;
+}
+
+.visor::backdrop {
+  background: rgba(10, 10, 20, 0.85);
+}
+
+.visor[open] {
+  animation: ampliar 0.2s ease;
+}
+
+@keyframes ampliar {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.lienzo {
+  max-height: 94dvh;
+  overflow: auto;
+}
+
+.lienzo img {
+  display: block;
+  max-width: 96vw;
+  max-height: 94dvh;
+}
+
+.cerrar {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--linea);
+  border-radius: 50%;
+  background: rgba(27, 27, 43, 0.9);
+  color: var(--white);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.cerrar:hover,
+.cerrar:focus-visible {
+  background: var(--acento);
+  color: #1b1b2b;
+}
+
 @media (max-width: 800px) {
+  /* En móvil la captura es más ancha que la pantalla: se desliza para ver el detalle. */
+  .lienzo img {
+    width: 800px;
+    max-width: none;
+    max-height: none;
+  }
+
   .columna-izq {
     position: static;
   }

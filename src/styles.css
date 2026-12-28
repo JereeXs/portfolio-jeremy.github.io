@@ -263,6 +263,11 @@ body {
   }
 }
 
+/* La página no se desplaza mientras hay una ventana <dialog> abierta. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 /* Cada página entra con un pequeño desvanecido al navegar. */
 app-root main > :not(router-outlet) {
   animation: aparecer 0.45s ease both;

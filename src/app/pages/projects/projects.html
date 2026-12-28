@@ -35,8 +35,12 @@
             <h2 class="subt"><img class="buttons" src="images/photos/convergencialogo.jpg" alt="">Convergencia Circular Digital</h2>
             <p>Plataforma que guarda las respuestas de una evaluación de 30 preguntas en Supabase y genera un diagnóstico empresarial descargable en PDF.</p>
             <div class="galeria">
-              <img class="img" src="images/photos/cdc01.png" alt="Diagnóstico de ejemplo de Convergencia Circular Digital">
-              <img class="img" src="images/photos/cdc02.png" alt="Perfil de convergencia y las nueve dimensiones">
+              <button type="button" class="miniatura" aria-label="Ampliar imagen: Diagnóstico de ejemplo de Convergencia Circular Digital" (click)="ampliar(foto1)">
+                <img #foto1 class="img" src="images/photos/cdc01.png" alt="Diagnóstico de ejemplo de Convergencia Circular Digital">
+              </button>
+              <button type="button" class="miniatura" aria-label="Ampliar imagen: Perfil de convergencia y las nueve dimensiones" (click)="ampliar(foto2)">
+                <img #foto2 class="img" src="images/photos/cdc02.png" alt="Perfil de convergencia y las nueve dimensiones">
+              </button>
             </div>
           </section>
         }
@@ -46,8 +50,12 @@
             <p>Sistema de caja con inventario compartido entre locales.</p>
             <p>Cada venta descuenta las existencias en una sola transacción para evitar la doble venta de la última unidad.</p>
             <div class="galeria">
-              <img class="img" src="images/photos/nya01.png" alt="">
-              <img class="img" src="images/photos/nya02.png" alt="">
+              <button type="button" class="miniatura" aria-label="Ampliar imagen: NYA Boutique, captura 1" (click)="ampliar(foto1)">
+                <img #foto1 class="img" src="images/photos/nya01.png" alt="NYA Boutique, captura 1">
+              </button>
+              <button type="button" class="miniatura" aria-label="Ampliar imagen: NYA Boutique, captura 2" (click)="ampliar(foto2)">
+                <img #foto2 class="img" src="images/photos/nya02.png" alt="NYA Boutique, captura 2">
+              </button>
             </div>
           </section>
         }
@@ -56,8 +64,12 @@
             <h2 class="subt"><img class="buttons" src="images/photos/miniStar.jpg" alt="">Minimarket Star</h2>
             <p>Desarrollé un sistema en C++ para registrar las ventas y compras de una farmacia y controlar las existencias en almacén.</p>
             <div class="galeria">
-              <img class="img" src="images/photos/star01.png" alt="">
-              <img class="img" src="images/photos/star02.png" alt="">
+              <button type="button" class="miniatura" aria-label="Ampliar imagen: Minimarket Star, captura 1" (click)="ampliar(foto1)">
+                <img #foto1 class="img" src="images/photos/star01.png" alt="Minimarket Star, captura 1">
+              </button>
+              <button type="button" class="miniatura" aria-label="Ampliar imagen: Minimarket Star, captura 2" (click)="ampliar(foto2)">
+                <img #foto2 class="img" src="images/photos/star02.png" alt="Minimarket Star, captura 2">
+              </button>
             </div>
           </section>
         }
@@ -67,12 +79,26 @@
             <h2 class="subt">Auge Web</h2>
             <p>Trabajé en el prototipo de una interfaz de simulacros. La vista de resultados muestra la nota sobre 20 y el historial de intentos con datos de prueba.</p>
             <div class="galeria">
-              <img class="img" src="images/photos/auge01.png" alt="">
-              <img class="img" src="images/photos/auge02.png" alt="">
+              <button type="button" class="miniatura" aria-label="Ampliar imagen: Auge Web, captura 1" (click)="ampliar(foto1)">
+                <img #foto1 class="img" src="images/photos/auge01.png" alt="Auge Web, captura 1">
+              </button>
+              <button type="button" class="miniatura" aria-label="Ampliar imagen: Auge Web, captura 2" (click)="ampliar(foto2)">
+                <img #foto2 class="img" src="images/photos/auge02.png" alt="Auge Web, captura 2">
+              </button>
             </div>
           </section>
         }
       }
     </div>
   </div>
+
+  <!-- Visor: muestra en grande la captura elegida. Se cierra con la X, con Esc o tocando fuera. -->
+  <dialog #visor class="visor" aria-label="Imagen ampliada" (click)="cerrarSiEsFuera($event)">
+    <button type="button" class="cerrar" aria-label="Cerrar" (click)="visor.close()">✕</button>
+    <div class="lienzo">
+      @if (foto(); as f) {
+        <img [src]="f.src" [alt]="f.alt">
+      }
+    </div>
+  </dialog>
 </section>
