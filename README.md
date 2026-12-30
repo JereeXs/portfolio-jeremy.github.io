@@ -1,2 +1,0 @@
-# PortfolioJeremy
-Portafolio de Github
